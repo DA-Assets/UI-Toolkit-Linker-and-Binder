@@ -1,5 +1,5 @@
 {
-    "name": "DA_Assets.UEL.Editor",
+    "name": "DA_Assets.ULB.Editor",
     "rootNamespace": "",
     "references": [
         "GUID:18f4a329dd82a544b9708a339d2ef8c9"

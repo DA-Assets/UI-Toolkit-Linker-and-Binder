@@ -1,6 +1,6 @@
 {
-    "name": "DA_Assets.UEL",
-    "rootNamespace": "DA_Assets.UEL",
+    "name": "DA_Assets.ULB",
+    "rootNamespace": "DA_Assets.ULB",
     "references": [],
     "includePlatforms": [],
     "excludePlatforms": [],
