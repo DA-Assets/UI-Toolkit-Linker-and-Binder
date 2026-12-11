@@ -11,13 +11,10 @@ namespace DA_Assets.ULB
     {
         public override VisualElement CreateInspectorGUI()
         {
-            // Create the root VisualElement
             var root = new VisualElement();
 
-            // Bind the serializedObject to automatically update properties
             root.Bind(serializedObject);
 
-            // Standard fields that are always visible
             var uiDocumentField = new PropertyField(serializedObject.FindProperty("_uiDocument"));
             var linkingModeField = new PropertyField(serializedObject.FindProperty("_linkingMode"));
 
@@ -25,7 +22,6 @@ namespace DA_Assets.ULB
             root.Add(linkingModeField);
 
             #region Linking Mode Fields
-            // Create a container for the fields that depend on the linking mode
             var linkingFieldsContainer = new VisualElement
             {
                 name = "linking-fields-container",
@@ -43,7 +39,6 @@ namespace DA_Assets.ULB
             linkingFieldsContainer.Add(guidsField);
             root.Add(linkingFieldsContainer);
 
-            // Function to update visibility based on linking mode
             void UpdateLinkingFields(UitkLinkingMode mode)
             {
                 nameField.style.display = (mode == UitkLinkingMode.Name) ? DisplayStyle.Flex : DisplayStyle.None;
@@ -52,18 +47,15 @@ namespace DA_Assets.ULB
                 guidsField.style.display = (mode == UitkLinkingMode.Guids) ? DisplayStyle.Flex : DisplayStyle.None;
             }
 
-            // Register a callback to update fields when the enum value changes
             linkingModeField.RegisterValueChangeCallback(evt =>
             {
                 UpdateLinkingFields((UitkLinkingMode)evt.changedProperty.enumValueIndex);
             });
 
-            // Set the initial state
             UpdateLinkingFields((UitkLinkingMode)serializedObject.FindProperty("_linkingMode").enumValueIndex);
             #endregion
 
             #region Binding Fields
-            // Check if the target component supports binding
             if (IsBinder(target.GetType()))
             {
                 var bindingEnabledToggle = new PropertyField(serializedObject.FindProperty("_bindingEnabled"));
@@ -72,7 +64,7 @@ namespace DA_Assets.ULB
                 var bindingDetailsContainer = new VisualElement
                 {
                     name = "binding-details-container",
-                    style = { marginLeft = 10, marginTop = 5 } // Indent binding details
+                    style = { marginLeft = 10, marginTop = 5 }
                 };
 
                 var bindingRateField = new PropertyField(serializedObject.FindProperty("_bindingRateMs"));
@@ -86,24 +78,20 @@ namespace DA_Assets.ULB
                 root.Add(bindingEnabledToggle);
                 root.Add(bindingDetailsContainer);
 
-                // Function to update visibility of binding details
                 void UpdateBindingFields(bool isEnabled)
                 {
                     bindingDetailsContainer.style.display = isEnabled ? DisplayStyle.Flex : DisplayStyle.None;
                 }
 
-                // Register callback for the toggle
                 bindingEnabledToggle.RegisterValueChangeCallback(evt =>
                 {
                     UpdateBindingFields(evt.changedProperty.boolValue);
                 });
 
-                // Set initial state for binding details
                 UpdateBindingFields(serializedObject.FindProperty("_bindingEnabled").boolValue);
             }
             #endregion
 
-            // Add the debug field at the end
             var debugField = new PropertyField(serializedObject.FindProperty("_debug"));
             debugField.style.marginTop = 10;
             root.Add(debugField);
@@ -111,9 +99,6 @@ namespace DA_Assets.ULB
             return root;
         }
 
-        /// <summary>
-        /// Checks if the specified type inherits from the generic UitkLinker<,> for data binding.
-        /// </summary>
         private bool IsBinder(Type type)
         {
             if (type == null || type == typeof(object))

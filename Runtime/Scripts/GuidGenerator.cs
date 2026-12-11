@@ -15,6 +15,7 @@ namespace DA_Assets.ULB
             return guid;
         }
 
+#if !UNITY_6000_6_OR_NEWER
         public static void GenerateGuid(UxmlStringAttributeDescription m_Guid, IHaveGuid ihg, IUxmlAttributes bag, CreationContext cc)
         {
             string guid = Guid.NewGuid().ToString();
@@ -32,6 +33,7 @@ namespace DA_Assets.ULB
         {
             return new UxmlStringAttributeDescription { name = nameof(IHaveGuid.guid), defaultValue = "default_value" };
         }
+#endif
     }
 
     public interface IHaveGuid

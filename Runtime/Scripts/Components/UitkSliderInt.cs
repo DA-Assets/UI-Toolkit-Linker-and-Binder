@@ -24,7 +24,12 @@ namespace DA_Assets.ULB
 
         private new class UxmlFactory : UxmlFactory<SliderIntG, UxmlTraits> { }
 
-        private new class UxmlTraits : BaseSlider<int>.UxmlTraits
+        private new class UxmlTraits
+#if UNITY_2023_1_OR_NEWER
+            : BaseSlider<int>.UxmlTraits<UxmlIntAttributeDescription>
+#else
+            : BaseSlider<int>.UxmlTraits
+#endif
         {
             UxmlStringAttributeDescription m_Guid = GuidGenerator.GetGuidField();
 

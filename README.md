@@ -26,7 +26,7 @@ Contributions are always welcome!
 
 ## Manual
 
-[Open the manual](https://da-assets.github.io/site/files/uel/UEL%20-%20Manual%20for%20developers.pdf)
+[Open the manual](https://docs.da-assets.com/ulb/introduction)
 ## License
 
 [MIT](https://choosealicense.com/licenses/mit/)
@@ -44,4 +44,4 @@ Telegram Support: https://t.me/da_assets
 
 Email Support: da.assets.publisher@gmail.com
 
-Website: https://da-assets.github.io/site/
+Website: https://da-assets.com/

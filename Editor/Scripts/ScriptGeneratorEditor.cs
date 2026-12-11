@@ -64,7 +64,6 @@ namespace DA_Assets.ULB
 
 "VisualElement" };
 
-        //[MenuItem("Tools/Generate UI Toolkit Scripts")]
         private static void ShowWindow()
         {
             var window = GetWindow<ScriptGeneratorEditor>();
@@ -92,7 +91,7 @@ namespace DA_Assets.ULB
             {
                 string scriptContent = $@"using UnityEngine.UIElements;
 
-namespace DA_Assets.UitkElementLinker
+namespace DA_Assets.ULB
 {{
     public class {className} : UnityEngine.UIElements.{className}, IHaveGuid
     {{

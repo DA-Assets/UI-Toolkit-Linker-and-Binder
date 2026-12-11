@@ -44,7 +44,6 @@ namespace DA_Assets.ULB
             CopyHierarchy(guid: false, includeIndex: true, includeName: true);
         }
 
-        //[MenuItem("Tools/" + UEL_Constants.Publisher + "/" + UEL_Constants.Product + ": Test Item", false, 14)]
         private static void TestItem_OnClick()
         {
             GetUIBuilderWindow(out var uiBuilderType, out var currentBuilderWindow);
@@ -114,13 +113,11 @@ namespace DA_Assets.ULB
             EditorGUIUtility.systemCopyBuffer = json;
         }
 
-        //[MenuItem("Tools/" + UitkLinkerBase.Publisher + "/" + UitkLinkerBase.Product + " > Add GUID to selected elements")]
         private static void AddGuidToSelectedElements_OnClick()
         {
             AddGuidToSelectedElements();
         }
 
-        //[MenuItem("Tools/" + UitkLinkerBase.Publisher + "/" + UitkLinkerBase.Product + " > Add GUID to all elements")]
         private static void AddGuidToAlldElements_OnClick()
         {
             AddGuidToAllElements();

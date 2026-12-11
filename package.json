@@ -1,0 +1,30 @@
+{
+  "name": "com.da-assets.ulb",
+  "displayName": "UI Toolkit Linker & Binder",
+  "version": "3.1.0",
+  "unity": "2021.3",
+  "description": "Visual linking and two-way data binding framework for Unity UI Toolkit elements and scripts.",
+  "author": {
+    "name": "D.A. Assets",
+    "email": "da.assets.publisher@gmail.com",
+    "url": "https://da-assets.com/"
+  },
+  "dependencies": {},
+  "keywords": [
+    "da-assets",
+    "uitk",
+    "ui-toolkit",
+    "linker",
+    "binder",
+    "binding",
+    "uxml"
+  ],
+  "samples": [
+    {
+      "displayName": "ULB Example",
+      "description": "Example scene, UXML template, and script demonstrating UI Toolkit visual linking and member binding.",
+      "path": "Samples~/Example"
+    }
+  ],
+  "license": "MIT"
+}

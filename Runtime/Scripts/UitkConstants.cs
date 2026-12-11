@@ -4,7 +4,7 @@ namespace DA_Assets.ULB
 {
     public class UitkConstants
     {
-        public const string Product = "UITK Linker";
+        public const string Product = "ULB";
         public const string Publisher = "D.A. Assets";
         public const int DEFAULT_INDEX = -1;
 

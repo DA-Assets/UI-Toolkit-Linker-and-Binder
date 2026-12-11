@@ -21,10 +21,8 @@ namespace DA_Assets.ULB
             float singleLineHeight = EditorGUIUtility.singleLineHeight;
             float padding = 3f;
 
-            // Set targetObject field to take 1/3 of the width
             float targetObjectWidth = position.width / 3;
 
-            // Target object field on the left
             Rect targetObjectRect = new Rect(
                 position.x,
                 position.y,
@@ -41,7 +39,6 @@ namespace DA_Assets.ULB
                 position.width - targetObjectWidth - 2 * padding,
                 singleLineHeight);
 
-            // Field selection button on the right
             if (targetObjectProp.objectReferenceValue != null)
             {
                 GameObject targetObject = targetObjectProp.objectReferenceValue as GameObject;
@@ -154,7 +151,6 @@ namespace DA_Assets.ULB
 
                 if (showObsolete)
                 {
-                    //Only hide Obsolete(isError: true) fields, as it is impossible to get values from them.
                     if (IsObsoleteError(member))
                     {
                         continue;
@@ -162,7 +158,6 @@ namespace DA_Assets.ULB
                 }
                 else
                 {
-                    //Hide all Obsolete fields.
                     if (HasObsoleteAttribute(member))
                     {
                         continue;
@@ -180,28 +175,17 @@ namespace DA_Assets.ULB
             }
         }
 
-        /// <summary>
-        /// Checks if an item in the GenericMenu is marked.
-        /// </summary>
-        /// <returns>True if paths match, otherwise false.</returns>
         private bool IsOn(SerializedProperty selectedFieldProp, string path)
         {
             return selectedFieldProp.stringValue == path;
         }
 
-        /// <summary>
-        /// Stores and serializes the path to the property or field to which the binding should be applied.
-        /// </summary>
         private void SetPath(SerializedProperty selectedFieldProp, SerializedProperty rootProperty, string path)
         {
             selectedFieldProp.stringValue = path;
             rootProperty.serializedObject.ApplyModifiedProperties();
         }
 
-        /// <summary>
-        /// Check whether the field or property still exists.
-        /// This is necessary in case the field has been deleted or renamed.
-        /// </summary>
         private bool PropertyOrFieldExists(GameObject targetObject, string memberName)
         {
             if (string.IsNullOrWhiteSpace(memberName))
@@ -244,10 +228,6 @@ namespace DA_Assets.ULB
             return true;
         }
 
-        /// <summary>
-        /// Checks whether the member has the <see cref="ObsoleteAttribute"/>.
-        /// </summary>
-        /// <returns>Returns true if the Obsolete attribute is found; otherwise, false.</returns>
         private bool HasObsoleteAttribute(MemberInfo memberInfo)
         {
             if (memberInfo == null)
@@ -256,10 +236,6 @@ namespace DA_Assets.ULB
             return memberInfo.GetCustomAttribute<ObsoleteAttribute>() != null;
         }
 
-        /// <summary>
-        /// Checks whether the member has the <see cref="ObsoleteAttribute"/> with the IsError parameter set to true.
-        /// </summary>
-        /// <returns>Returns true if the Obsolete attribute with IsError=true is found; otherwise, false.</returns>
         private bool IsObsoleteError(MemberInfo memberInfo)
         {
             if (memberInfo == null)
@@ -333,9 +309,6 @@ namespace DA_Assets.ULB
             return label;
         }
 
-        /// <summary>
-        /// Used for <see cref="IsSupportFormating"/>
-        /// </summary>
         private static readonly HashSet<System.Type> _autoFormatedTypes = new HashSet<System.Type>
         {
             typeof(Ray),
@@ -358,10 +331,6 @@ namespace DA_Assets.ULB
             typeof(Vector3Int),
         };
 
-        /// <summary>
-        /// Stores information about the path segment for the GenericMenu.  
-        /// <para>Example: {<see cref="PathSegment"/>}/{<see cref="PathSegment"/>}/{<see cref="PathSegment"/>}</para>
-        /// </summary>
         struct PathSegment
         {
             private string _fieldName;
@@ -381,7 +350,6 @@ namespace DA_Assets.ULB
         {
             return EditorGUIUtility.singleLineHeight;
         }
-
 
         private static IEnumerable<MemberInfo> GetPropertiesOrFields(
             Type t,
